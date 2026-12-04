@@ -1,0 +1,117 @@
+#1. sistema de gestão de notas de estudantes
+
+print("Saudações, caro professor(a)!")
+print("Instruções de uso do sistema de notas:")
+print("\n1. Professor(a), insira o seu nome e sua disciplina.")
+nome_docente = input("\nProfessor(a), digite seu nome: ")
+disciplina_docente = input("Professor(a), digite sua disciplina: ")
+print(f"\nOlá, {nome_docente}, professor(a) da {disciplina_docente}","seja bem-vindo(a) ao sistema de gestão de notas!")
+
+#2. Informações da turma
+
+print("\n2. Agora vamos cadastrar os alunos e suas notas.")
+turma_sala = input("\nProfessor(a), digite a turma: ")
+
+#3. Dicionário para armazenar todos os alunos
+
+alunos = {}
+print("\nDigite 'sair' no nome do aluno quando terminar o cadastro.")
+print("-" * 50)
+
+
+#4. Cadastro dos alunos
+
+while True:
+
+    nome_aluno = input("\nDigite o nome do aluno: ")
+
+#5. encerramento de cadastro dos alunos
+
+    if nome_aluno.lower() == "sair":
+        break
+
+#6. entrada das notas
+
+    nota_1 = float(input(f"Digite a nota da atividade 1 de {nome_aluno} (0-10): "))
+    nota_2 = float(input(f"Digite a nota da atividade 2 de {nome_aluno} (0-10): "))
+    nota_3 = float(input(f"Digite a nota da atividade 3 de {nome_aluno} (0-10): "))
+
+#7. entrada da Recuperação
+
+    nota_recuperacao = float(input(f"Digite a nota da recuperação de {nome_aluno} (0-10): "))
+
+#8. verifica se as notas estão entre 0 e 10
+
+    if nota_1 < 0 or nota_1 > 10:
+        print("Nota inválida! A nota deve estar entre 0 e 10.")
+
+    if nota_2 < 0 or nota_2 > 10:
+        print("Nota inválida! A nota deve estar entre 0 e 10.")
+
+    if nota_3 < 0 or nota_3 > 10:
+        print("Nota inválida! A nota deve estar entre 0 e 10.")
+
+    if nota_recuperacao < 0 or nota_recuperacao > 10:
+        print("Nota inválida! A nota deve estar entre 0 e 10.")
+
+#9. calcula a média das atividades
+
+    media_notas = (nota_1 + nota_2 + nota_3) / 3
+
+#10. calcula a média final
+
+    if media_notas >= 5:
+       media_final = media_notas
+    else:
+       media_final = (media_notas + nota_recuperacao) / 2
+
+#11. arredonda a média final
+
+    media_arredondada = round(media_final, 0)
+
+#12. define a situação
+
+    if media_final > 4:
+        situacao = "Aprovado(a)!"
+    else:
+        situacao = "Reprovado(a)!"
+
+#13. guarda as informações do aluno
+
+    alunos[nome_aluno] = {"media": media_arredondada, "situacao": situacao}
+
+#14. mostra o resultado do aluno
+
+    print("\nAluno cadastrado com sucesso!")
+    print(f"Aluno: {nome_aluno}")
+    print(f"Média final: {media_arredondada}")
+    print(f"Situação: {situacao}")
+    print("-" * 50)
+
+
+#15. exibição da lista final
+
+print("\n" + "=" * 50)
+print("LISTA FINAL DE ALUNOS")
+print("=" * 50)
+
+print(f"Professor(a): {nome_docente}")
+print(f"Disciplina: {disciplina_docente}")
+print(f"Turma: {turma_sala}")
+print("-" * 50)
+
+
+#16. percorre o dicionário e mostra cada aluno
+
+for aluno, dados in alunos.items():
+
+    print(f"Aluno: {aluno}")
+    print(f"Média final: {dados['media']}")
+    print(f"Situação: {dados['situacao']}")
+    print("-" * 50)
+
+
+#17. quantidade de alunos
+
+print(f"Total de alunos cadastrados: {len(alunos)}")
+print("\nObrigado por utilizar o sistema!")
