@@ -1,4 +1,4 @@
-# Sistema_de_Gestao_de_notas_em_Python
+# Sistema de Gestão de notas em Python
 
 Comecei exibindo mensagens de boas-vindas e de instrução ao professor com a função print(). Após isso, solicitei o nome e a disciplina do docente, criei um dicionário vazio para guardar os alunos e organizei o restante do programa em 8 seções:
 
